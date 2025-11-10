@@ -1,0 +1,62 @@
+{
+  "basic_cvrp": {
+    "distance_matrix": [
+      [0, 10, 15, 20, 25],
+      [10, 0, 35, 25, 30],
+      [15, 35, 0, 30, 20],
+      [20, 25, 30, 0, 15],
+      [25, 30, 20, 15, 0]
+    ],
+    "vehicle_number": 2,
+    "vehicle_capacity": 50,
+    "depot_index": 0,
+    "clients": [
+      {"id": 0, "name": "Depot", "demand": 0},
+      {"id": 1, "name": "Client 1", "demand": 10},
+      {"id": 2, "name": "Client 2", "demand": 15},
+      {"id": 3, "name": "Client 3", "demand": 20},
+      {"id": 4, "name": "Client 4", "demand": 25}
+    ],
+    "max_time_seconds": 10,
+    "random_seed": 42
+  },
+  "vrp_with_time_windows": {
+    "distance_matrix": [
+      [0, 10, 15, 20],
+      [10, 0, 35, 25],
+      [15, 35, 0, 30],
+      [20, 25, 30, 0]
+    ],
+    "vehicle_number": 2,
+    "vehicle_capacity": 50,
+    "depot_index": 0,
+    "time_window_mode": true,
+    "service_times_included": true,
+    "clients": [
+      {"id": 0, "demand": 0, "service": 0, "tw_start": 0, "tw_end": 1000},
+      {"id": 1, "demand": 10, "service": 5, "tw_start": 10, "tw_end": 100},
+      {"id": 2, "demand": 15, "service": 10, "tw_start": 20, "tw_end": 100},
+      {"id": 3, "demand": 20, "service": 8, "tw_start": 15, "tw_end": 100}
+    ],
+    "first_solution_strategy": "PATH_CHEAPEST_ARC",
+    "local_search_metaheuristic": "GUIDED_LOCAL_SEARCH",
+    "max_time_seconds": 30,
+    "random_seed": 42
+  },
+  "one_based_indexing": {
+    "distance_matrix": [
+      [0, 10, 15],
+      [10, 0, 20],
+      [15, 20, 0]
+    ],
+    "vehicle_number": 1,
+    "vehicle_capacity": 50,
+    "depot_index": 1,
+    "indexing": "one",
+    "clients": [
+      {"id": 1, "demand": 0},
+      {"id": 2, "demand": 10},
+      {"id": 3, "demand": 15}
+    ]
+  }
+}

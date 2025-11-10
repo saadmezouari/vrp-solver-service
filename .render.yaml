@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: vrp-solver-service
+    env: python
+    plan: free
+    branch: main
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT solver_api:app
+    envVars:
+      - key: MAX_MATRIX_SIZE
+        value: "200"
+      - key: PYTHON_VERSION
+        value: "3.11.0"
